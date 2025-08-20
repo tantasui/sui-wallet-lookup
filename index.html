@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sui Wallet Lookup</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="container">
+        <h1>🔍 Sui Wallet Lookup</h1>
+        <p class="subtitle">Search wallet amounts from the Sui blockchain</p>
+        
+        <div class="search-section">
+          <input 
+            type="text" 
+            id="walletInput" 
+            placeholder="Enter Sui wallet address (0x...)" 
+            class="wallet-input"
+          />
+          <button id="searchBtn" class="search-btn">Search</button>
+        </div>
+        
+        <div class="sample-section">
+          <p>Try these sample addresses:</p>
+          <div class="sample-buttons">
+            <button class="sample-btn" data-address="0x0e596183803dd20d5e01656882399dc20a1d2464cf785829a8172d9498822443">Sample 1</button>
+            <button class="sample-btn" data-address="0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef">Sample 2</button>
+          </div>
+        </div>
+        
+        <div id="loading" class="loading hidden">🔄 Searching blockchain...</div>
+        
+        <div id="result" class="result hidden">
+          <div class="result-content">
+            <h3>✅ Address Found!</h3>
+            <div class="amount-display">
+              <span class="amount-label">Amount:</span>
+              <span id="amount" class="amount-value"></span>
+            </div>
+            <div class="address-display">
+              <span class="address-label">Address:</span>
+              <span id="foundAddress" class="address-value"></span>
+            </div>
+          </div>
+        </div>
+        
+        <div id="error" class="error hidden">
+          <h3>❌ Error</h3>
+          <p id="errorMessage"></p>
+        </div>
+        
+        <div class="info-section">
+          <p><strong>Coverage:</strong> 80,585 recipients from Sui mainnet</p>
+          <p><strong>Data Source:</strong> Live blockchain via Sui SDK</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
